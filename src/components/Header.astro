@@ -1,0 +1,49 @@
+---
+import TelegramButton from "./TelegramButton.astro";
+import Phone from "./Phone.astro";
+import { contacts } from "../data/linguist";
+const B = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + "/";
+const nav = [
+  { href: "#english", label: "Англійська" },
+  { href: "#lesson", label: "Заняття" },
+  { href: "#languages", label: "Мови" },
+  { href: "#clubs", label: "Клуби" },
+  { href: "#translations", label: "Переклади" },
+  { href: "#contacts", label: "Контакти" },
+];
+---
+<header class="site-header" data-header data-rec="W-R003">
+  <div class="container site-header__row">
+    <a class="logo" href="#hero" aria-label="Linguist, на початок сторінки">
+      <picture>
+        <source srcset={B + "img/linguist-logo.webp"} type="image/webp" />
+        <img src={B + "img/linguist-logo.png"} width="140" height="90" alt="Linguist" />
+      </picture>
+    </a>
+    <nav class="site-nav" aria-label="Розділи сторінки" data-rec="W-R002">
+      <ul class="site-nav__list">
+        {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="site-header__act">
+      <Phone index={0} short class="site-header__phone" rec="R-002" />
+      <TelegramButton class="btn--compact site-header__tg" />
+    </div>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-open>
+      <span class="menu-btn__bars" aria-hidden="true"></span>
+      <span>Меню</span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobile-menu" data-menu hidden>
+    <div class="container mobile-menu__inner">
+      <button class="menu-close" type="button" data-menu-close>Закрити</button>
+      <ul class="mobile-menu__list">
+        {nav.map((n) => <li><a href={n.href} data-menu-link>{n.label}</a></li>)}
+      </ul>
+      <div class="mobile-menu__act">
+        <TelegramButton />
+        <a class="btn-line" href={contacts.phones[0].href} data-rec="R-002"><span>Подзвонити: Київстар <span class="nowrap">{contacts.phones[0].short}</span></span></a>
+      </div>
+    </div>
+  </div>
+</header>

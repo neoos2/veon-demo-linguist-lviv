@@ -1,0 +1,10 @@
+---
+// The one filled primary action of the page: write to Linguist in Telegram.
+import { contacts } from "../data/linguist";
+interface Props { label?: string; rec?: string; class?: string; }
+const { label = "Написати в Telegram", rec = "R-002", class: cls } = Astro.props;
+---
+<a class:list={["btn", cls]} href={contacts.telegram} data-rec={rec} rel="noopener" target="_blank">
+  <svg class="btn__icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21.5 3.6 2.9 10.8c-1.3.5-1.3 1.2-.2 1.6l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.4-1.6Zm-3.4 4-8.6 7.8-.3 3.6-1.5-4.8 10.1-6.4c.5-.3.8 0 .3.4Z" fill="currentColor"/></svg>
+  <span>{label}</span>
+</a>

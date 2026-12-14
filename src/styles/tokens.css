@@ -1,0 +1,61 @@
+/* Hallmark · shape: interlinear sheet · genre: editorial · theme: custom · job: book + hire · idea: "Сторінка як аркуш перекладача: кожна головна думка стоїть українською, а під нею той самий зміст мовою, якою ви будете говорити або подавати документи" · vibe: "printed original with its translation beneath"
+ * paper: #FFFFFF · accent: #F4A11A · display: Piazzolla · body: Golos Text · hero: white page, huge serif H1 with a rotating translation line beneath, two priced routes and one Telegram action · nav: logo left, six anchors, Telegram right; turns ink on scroll; phone menu full screen · footer: light, three groups: contacts, sections, legal · imagery: none (typography and native scripts carry the page; client logo only) · signature: a translation line under every big heading and language names in their own script
+ * axes: white/Piazzolla/orange · surface: absolute · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: imagery, the client has no photos; the native scripts (Español, 日本語, العربية) and the document spread are the page's pictures instead of stock */
+/* Hallmark · waive 42 · nav and footer named in the stamp · six anchors and one Telegram action are the job of this page (book + hire), footer is three short groups without a social row */
+/* Hallmark · waive 7b · surface: absolute, paper #FFFFFF is the approved concept colour (concept.md, veon-concept colors) · the brand turquoise tint #E4F3F1 carries the density change, white text sits only on ink #0E3A38 */
+/* Hallmark · waive 37 · CJK and Arabic names use system faces only (no files loaded) · the concept sets two loaded families, native scripts need their own glyphs */
+:root {
+  /* Colour roles (design/concept.md, veon-concept colors) */
+  --color-bg: #FFFFFF;
+  --color-bg-alt: #E4F3F1;
+  --color-text: #16211F;
+  --color-muted: #4D5E5B;
+  --color-ink: #0E3A38;
+  --color-brand: #38B5AD;
+  --color-link: #1F7C76;
+  --color-accent: #F4A11A;
+  --color-accent-ink: #0E3A38;
+  --color-on-dark: #FFFFFF;
+  --color-focus: #0E3A38;
+  --color-focus-dark: #F4A11A;
+  --color-rule: #0E3A38;
+
+  /* Type */
+  --font-display: "Piazzolla", Georgia, "Times New Roman", serif;
+  --font-body: "Golos Text", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-ja: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", "Noto Serif JP", serif;
+  --font-ar: "Noto Naskh Arabic", "Geeza Pro", "Arabic Typesetting", "Times New Roman", serif;
+  --fs-14: 0.875rem;
+  --fs-16: 1rem;
+  --fs-18: 1.125rem;
+  --fs-22: 1.375rem;
+  --fs-28: clamp(1.5rem, 1.3rem + 0.8vw, 1.75rem);
+  --fs-44: clamp(2rem, 1.5rem + 2vw, 2.75rem);
+  --fs-price: clamp(2.75rem, 2rem + 3vw, 4.5rem);
+  --fs-h1: clamp(2.5rem, 1.35rem + 4.7vw, 5.5rem);
+  --fs-script: clamp(3.25rem, 1.8rem + 6.4vw, 8rem);
+  --lh-display: 1.1;
+  --lh-text: 1.55;
+
+  /* Space: 8-step rhythm */
+  --s-1: 0.5rem;
+  --s-2: 1rem;
+  --s-3: 1.5rem;
+  --s-4: 2.5rem;
+  --s-5: 4rem;
+  --s-6: clamp(4rem, 2.6rem + 5.6vw, 7.5rem);
+  --space: clamp(1.5rem, 0.6rem + 3.6vw, 4rem);
+  --container: 1280px;
+  --header-h: 72px;
+
+  /* Shape and motion */
+  --radius: 6px;
+  --tap: 48px;
+  --btn-h: 52px;
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 450ms;
+  --dur-fast: 200ms;
+  --dur-tab: 250ms;
+  --dur-gloss: 600ms;
+}

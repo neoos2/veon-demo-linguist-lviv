@@ -1,0 +1,265 @@
+---
+import Base from "../layouts/Base.astro";
+import Section from "../components/Section.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import MobileBar from "../components/MobileBar.astro";
+import TelegramButton from "../components/TelegramButton.astro";
+import Phone from "../components/Phone.astro";
+import Arrow from "../components/Arrow.astro";
+import Phones from "../components/Phones.astro";
+import Gloss from "../components/Gloss.astro";
+import FutureLink from "../components/FutureLink.astro";
+import { contacts, englishTabs, languages, clubs, translationPrices } from "../data/linguist";
+
+const title = "Курси англійської онлайн і переклад документів у Львові — Linguist";
+const description = "Англійська для роботи, дітей і до НМТ/IELTS від 375 грн за заняття. Переклад документів від 200 грн, нотаріальне засвідчення, апостиль. Telegram, +38 098 095-18-00.";
+const h1 = "Англійська для роботи і життя та переклади документів з апостилем";
+const heroGloss = [
+  { lang: "en", dir: "ltr", text: "English for work and life, and document translations with apostille" },
+  { lang: "es", dir: "ltr", text: "Inglés para el trabajo y la vida, y traducción de documentos con apostilla" },
+  { lang: "ja", dir: "ltr", text: "仕事と暮らしのための英語、アポスティーユ付きの書類翻訳" },
+  { lang: "ar", dir: "rtl", text: "الإنجليزية للعمل والحياة، وترجمة الوثائق مع الأبوستيل" },
+];
+const ld = {
+  "@context": "https://schema.org",
+  "@type": ["EducationalOrganization", "LocalBusiness"],
+  name: "Linguist",
+  description: "Онлайн-центр іноземних мов і перекладів у Львові",
+  telephone: contacts.phones.map((p) => p.href.replace("tel:", "")),
+  areaServed: "Львів",
+  address: { "@type": "PostalAddress", addressLocality: "Львів", addressCountry: "UA" },
+  sameAs: [contacts.instagram, contacts.telegram, contacts.facebook],
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Ціни",
+    itemListElement: [
+      ...englishTabs.flatMap((t) => t.prices.map((p) => ({ "@type": "Offer", name: `Англійська: ${p.name}`, price: p.value, priceCurrency: "UAH" }))),
+      ...languages.flatMap((l) => [
+        { "@type": "Offer", name: `${l.uk}: індивідуально`, price: l.individual, priceCurrency: "UAH" },
+        { "@type": "Offer", name: `${l.uk}: напівіндивідуально`, price: l.semi, priceCurrency: "UAH" },
+      ]),
+      ...translationPrices.map((t) => ({ "@type": "Offer", name: `Переклад документа: ${t.langs}`, price: t.value, priceCurrency: "UAH" })),
+    ],
+  },
+};
+---
+<Base lang="uk" title={title} description={description} rec="R-006" titleRec="R-007,SE-R02">
+  <script slot="head" type="application/ld+json" data-rec="SE-R04" is:inline set:html={JSON.stringify(ld)} />
+  <Header slot="header" />
+
+  <Section id="hero" rec="R-001,GA-R001,MA-R001" class="hero">
+    <div class="container hero__grid">
+      <h1 class="hero__title" data-rec="R-001,R-007,SE-R01">{h1}</h1>
+      <div class="hero__gloss" data-gloss>
+        <p class="hero__gloss-line" aria-live="off">
+          {heroGloss.map((g, i) => (
+            <span class:list={["hero__gloss-item", { "is-active": i === 0 }]} lang={g.lang} dir={g.dir} aria-hidden={i === 0 ? undefined : "true"}>{g.text}</span>
+          ))}
+        </p>
+        <button class="gloss-pause" type="button" data-gloss-pause aria-pressed="false" hidden>
+          <span class="visually-hidden">Зупинити зміну мов</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path class="i-pause" d="M4 3h3v10H4zM9 3h3v10H9z" fill="currentColor"/><path class="i-play" d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>
+        </button>
+      </div>
+      <ul class="routes" aria-label="Що вам потрібно">
+        <li>
+          <a class="route" href="#english">
+            <span class="route__name">Вчити мову</span>
+            <span class="route__price">від 375 грн за заняття</span>
+            <Arrow class="route__arrow" />
+          </a>
+        </li>
+        <li>
+          <a class="route" href="#translations">
+            <span class="route__name">Перекласти документ</span>
+            <span class="route__price">від 200 грн за документ</span>
+            <Arrow class="route__arrow" />
+          </a>
+        </li>
+      </ul>
+      <div class="hero__act">
+        <TelegramButton rec="R-001,R-002,GA-R002" />
+        <Phone index={0} rec="R-002" class="hero__phone" />
+      </div>
+    </div>
+  </Section>
+
+  <Section id="english" rec="R-003,SE-R03" class="section english" label="Англійська онлайн">
+    <div class="container">
+      <div class="section__head">
+        <h2>Англійська онлайн: ціни за заняття</h2>
+        <Gloss lang="en">English online: the price of one lesson</Gloss>
+      </div>
+      <div class="english__body">
+        <div class="tabs" role="tablist" aria-label="Для кого англійська" aria-orientation="vertical">
+          {englishTabs.map((t, i) => (
+            <button class="tab" type="button" role="tab" id={`tab-${t.id}`} aria-controls={`panel-${t.id}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1}>{t.label}</button>
+          ))}
+        </div>
+        <div class="panels">
+          {englishTabs.map((t, i) => (
+            <div class:list={["panel", { "is-active": i === 0 }]} id={`panel-${t.id}`} role="tabpanel" aria-labelledby={`tab-${t.id}`} tabindex="0">
+              <h3 class="panel__title">{t.label}</h3>
+              <ul class="prices">
+                {t.prices.map((p) => (
+                  <li class="price">
+                    <p class="price__value"><span class="num">{p.value}</span> <span class="price__unit">{p.unit}</span></p>
+                    <p class="price__name">{p.name}</p>
+                    {p.note && <p class="price__note">{p.note}</p>}
+                  </li>
+                ))}
+              </ul>
+              <figure class="example">
+                <figcaption class="example__label">Приклад фрази з уроку</figcaption>
+                <p class="example__en" lang="en">{t.example.en}</p>
+                <p class="gloss">{t.example.uk}</p>
+              </figure>
+            </div>
+          ))}
+        </div>
+        <div class="cta">
+          <TelegramButton label="Записатися в Telegram" />
+          <Phones rec="R-002" />
+          <FutureLink>Онлайн-тест рівня</FutureLink>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="lesson" rec="R-004,SE-R03" class="section lesson" label="Як проходить заняття">
+    <div class="container lesson__grid">
+      <div class="lesson__main">
+        <div class="section__head">
+          <h2>Як проходить заняття</h2>
+          <Gloss lang="en">How a lesson goes</Gloss>
+        </div>
+        <p class="lesson__claim">80% заняття ви говорите</p>
+        <Gloss lang="en">You do the talking for 80% of every lesson</Gloss>
+      </div>
+      <ul class="lesson__facts">
+        <li><p class="fact__head">60 хвилин</p><p class="fact__text">Тривалість одного заняття.</p></li>
+        <li><p class="fact__head">Zoom або Google Meet</p><p class="fact__text">Навчання онлайн з будь-якої точки планети.</p></li>
+        <li><p class="fact__head">Час узгоджується</p><p class="fact__text">Індивідуально, під ваш графік.</p></li>
+        <li><p class="fact__head">Матеріали курсу</p><p class="fact__text">Доступ до всіх матеріалів курсу і підбір додаткових під потреби студента.</p></li>
+      </ul>
+    </div>
+  </Section>
+
+  <Section id="languages" rec="R-003,SE-R03" class="section languages" label="Інші мови">
+    <div class="container">
+      <div class="section__head">
+        <h2>Іспанська, японська, арабська</h2>
+        <Gloss lang="es">Español, japonés y árabe</Gloss>
+      </div>
+      <ul class="langs">
+        {languages.map((l) => (
+          <li class:list={["lang", { "lang--rtl": l.dir === "rtl" }]}>
+            <div class="lang__row">
+              <p class="lang__native" lang={l.lang} dir={l.dir} aria-hidden="true">{l.native}</p>
+              <div class="lang__info">
+                <h3 class="lang__name">{l.uk}</h3>
+                <div class="lang__prices">
+                  <p class="lang__price"><span class="num">{l.individual} грн</span> <span>індивідуально, за заняття</span></p>
+                  <p class="lang__price"><span class="num">{l.semi} грн</span> <span>напівіндивідуально</span></p>
+                </div>
+                <FutureLink>Детальніше про курс</FutureLink>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <div class="cta">
+        <TelegramButton label="Обрати мову в Telegram" />
+        <Phones rec="R-002" />
+      </div>
+    </div>
+  </Section>
+
+  <Section id="clubs" rec="SE-R03" class="section clubs" label="Мовні клуби">
+    <div class="container">
+      <div class="section__head">
+        <h2>Мовні клуби</h2>
+        <Gloss lang="en">Practice beyond the lesson</Gloss>
+      </div>
+      <div class="clubs__body">
+      <ul class="clubs__list">
+        {clubs.map((c) => (
+          <li class="club"><p class="club__en" lang="en">{c.en}</p><p class="club__uk">{c.uk}</p></li>
+        ))}
+      </ul>
+      <div class="clubs__aside">
+        <p class="clubs__price">Кожен факультатив: <span class="num">250 грн</span></p>
+        <a class="text-link" href={contacts.instagram} rel="noopener" target="_blank">Анонси в Instagram</a>
+      </div>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="translations" rec="R-005,SE-R03,GA-R003" class="section translations on-dark" label="Переклади документів">
+    <div class="container">
+      <div class="section__head">
+        <h2>Переклади документів, нотаріальне засвідчення й апостиль</h2>
+        <Gloss lang="en">Document translation, notarisation and apostille</Gloss>
+      </div>
+      <figure class="spread">
+        <div class="page page--source">
+          <p class="page__label">Оригінал, приклад</p>
+          <p class="page__title">Свідоцтво про народження</p>
+          <div class="page__lines" aria-hidden="true"><span></span><span></span><span></span></div>
+        </div>
+        <div class="page page--target" data-reveal>
+          <p class="page__label">Переклад, приклад</p>
+          <p class="page__title" lang="en">Birth Certificate</p>
+          <div class="page__lines" aria-hidden="true"><span></span><span></span><span></span></div>
+        </div>
+        <figcaption class="visually-hidden">Приклад: заголовок документа українською і його переклад англійською</figcaption>
+      </figure>
+      <ul class="tr-prices" aria-label="Переклад стандартного документа">
+        {translationPrices.map((t) => (
+          <li class="tr-price">
+            <p><span class="num">{t.value}</span> <span class="tr-price__unit">грн за документ</span></p>
+            <p class="tr-price__langs">{t.langs}</p>
+          </li>
+        ))}
+      </ul>
+      <ul class="tr-extra">
+        <li><p class="tr-extra__big">від <span class="num">350</span> грн</p><p>нотаріальне засвідчення, за документ</p></li>
+        <li><p class="tr-extra__big"><span class="num">50</span> грн</p><p>печатка центру</p></li>
+        <li><p class="tr-extra__big">від <span class="num">1400</span> грн</p><p>апостиль</p></li>
+        <li><p class="tr-extra__big">кур’єром</p><p>доставка готових документів</p></li>
+      </ul>
+      <p class="tr-note">Надішліть фото документа, і ми назвемо точну ціну й термін.</p>
+      <div class="cta">
+        <TelegramButton label="Надіслати фото документа в Telegram" rec="R-002,R-005" />
+        <p class="tr-wa">WhatsApp або Telegram за номером <Phone index={0} rec="R-002" /></p>
+        <FutureLink>Усі ціни на переклади</FutureLink>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="contacts" rec="SE-R03,MA-R002,S-R010" class="section contacts" label="Контакти">
+    <div class="container">
+      <div class="section__head">
+        <h2>Контакти</h2>
+        <Gloss lang="en">Write to us in Telegram or ring us</Gloss>
+      </div>
+      <div class="contacts__grid">
+        <div class="contacts__big">
+          <p class="contacts__label">Telegram</p>
+          <a class="contacts__tg" href={contacts.telegram} rel="noopener" target="_blank" data-rec="R-002">{contacts.telegramHandle}</a>
+          <p class="contacts__label">Телефони</p>
+          <Phones rec="R-002" />
+        </div>
+        <div class="contacts__side">
+          <p><strong>{contacts.city}</strong></p>
+          <p>{contacts.years}</p>
+          <p><a class="text-link" href={contacts.instagram} rel="noopener" target="_blank">Instagram {contacts.instagramHandle}</a><br /><a class="text-link" href={contacts.facebook} rel="noopener" target="_blank">Facebook: Linguist</a></p>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <MobileBar />
+  <Footer slot="footer" />
+</Base>

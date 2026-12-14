@@ -1,0 +1,6 @@
+---
+// Translation line under a heading (the signature of the concept). Always under, never over the text.
+interface Props { lang: string; dir?: "ltr" | "rtl"; reveal?: boolean; class?: string; }
+const { lang, dir, reveal = true, class: cls } = Astro.props;
+---
+<p class:list={["gloss", cls]} lang={lang} dir={dir} data-reveal={reveal ? "" : undefined}><slot /></p>

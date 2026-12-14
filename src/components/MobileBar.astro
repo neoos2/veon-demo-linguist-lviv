@@ -1,0 +1,8 @@
+---
+// Phone-only bottom action bar, shown after the first screen.
+import { contacts } from "../data/linguist";
+---
+<div class="mobile-bar" data-mobile-bar data-rec="R-002" aria-label="Швидкий зв’язок" role="region">
+  <a class="mobile-bar__tg" href={contacts.telegram} rel="noopener" target="_blank">Telegram</a>
+  <a class="mobile-bar__call" href={contacts.phones[0].href}>Подзвонити</a>
+</div>

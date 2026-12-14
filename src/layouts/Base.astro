@@ -1,0 +1,57 @@
+---
+import "../styles/tokens.css";
+import "../styles/global.css";
+import "../styles/site.css";
+
+interface Props { lang: string; title: string; description: string; canonical?: string; rec?: string; titleRec?: string; }
+const { lang, title, description, canonical, rec, titleRec } = Astro.props;
+const B = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + "/";
+
+// Self-hosted fonts from public/fonts (OFL). Paths go through BASE_URL: the demo is served from a sub-path.
+const latin = "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD";
+const latinExt = "U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF";
+const cyr = "U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116";
+const cyrExt = "U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F";
+const faces: [string, string, string, string][] = [
+  ["Piazzolla", "piazzolla-cyrillic-opsz-normal", "100 900", cyr],
+  ["Piazzolla", "piazzolla-cyrillic-ext-opsz-normal", "100 900", cyrExt],
+  ["Piazzolla", "piazzolla-latin-opsz-normal", "100 900", latin],
+  ["Piazzolla", "piazzolla-latin-ext-opsz-normal", "100 900", latinExt],
+  ["Golos Text", "golos-text-cyrillic-wght-normal", "400 900", cyr],
+  ["Golos Text", "golos-text-cyrillic-ext-wght-normal", "400 900", cyrExt],
+  ["Golos Text", "golos-text-latin-wght-normal", "400 900", latin],
+  ["Golos Text", "golos-text-latin-ext-wght-normal", "400 900", latinExt],
+];
+const fontCss = faces
+  .map(([face, file, weight, range]) => `@font-face{font-family:"${face}";font-style:normal;font-display:swap;font-weight:${weight};src:url("${B}fonts/${file}.woff2") format("woff2");unicode-range:${range}}`)
+  .join("");
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <script is:inline>document.documentElement.classList.add("js")</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-rec={titleRec}>{title}</title>
+    <meta name="description" content={description} data-rec={titleRec} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content="uk_UA" />
+    <meta name="theme-color" content="#0E3A38" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/png" href={B + "img/linguist-logo.png"} />
+    <link rel="preload" href={B + "fonts/piazzolla-cyrillic-opsz-normal.woff2"} as="font" type="font/woff2" crossorigin />
+    <style is:inline set:html={fontCss}></style>
+    <style is:inline>html, body { overflow-x: clip; }</style>
+    <slot name="head" />
+  </head>
+  <body id="top" data-rec={rec}>
+    <a class="skip-link" href="#main">{lang.startsWith("uk") ? "До змісту" : lang.startsWith("ru") ? "К содержанию" : "Skip to content"}</a>
+    <slot name="header" />
+    <main id="main"><slot /></main>
+    <slot name="footer" />
+    <script src="../scripts/reveal.ts"></script>
+    <script src="../scripts/page.ts"></script>
+  </body>
+</html>

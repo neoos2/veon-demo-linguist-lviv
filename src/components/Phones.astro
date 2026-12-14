@@ -1,0 +1,11 @@
+---
+// Both phones with a visible separator between them.
+import Phone from "./Phone.astro";
+interface Props { rec?: string; class?: string; }
+const { rec, class: cls } = Astro.props;
+---
+<p class:list={["phones", cls]}>
+  <Phone index={0} rec={rec} />
+  <span class="phones__sep">або</span>
+  <Phone index={1} rec={rec} />
+</p>

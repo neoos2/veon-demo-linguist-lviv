@@ -1,0 +1,33 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { contacts } from "../data/linguist";
+---
+<footer class="site-footer">
+  <div class="container site-footer__grid">
+    <div>
+      <p class="site-footer__name">Linguist</p>
+      <p>Онлайн-центр іноземних мов і перекладів. Львів, заняття онлайн.</p>
+    </div>
+    <div>
+      <p class="site-footer__head">Розділи</p>
+      <ul class="site-footer__list">
+        <li><a href="#english">Англійська</a></li>
+        <li><a href="#languages">Мови</a></li>
+        <li><a href="#translations">Переклади</a></li>
+        <li><FutureLink>Тест рівня</FutureLink></li>
+        <li><FutureLink>Вакансії</FutureLink></li>
+      </ul>
+    </div>
+    <div>
+      <p class="site-footer__head">Документи</p>
+      <ul class="site-footer__list">
+        <li>{contacts.legal}</li>
+        <li><FutureLink>Публічна оферта</FutureLink></li>
+        <li><FutureLink>Політика конфіденційності</FutureLink></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container site-footer__base">
+    <p>© 2013–2026 Linguist</p>
+  </div>
+</footer>

@@ -1,0 +1,8 @@
+---
+// One phone: a visible operator label, then the number as its own tel: link.
+import { contacts } from "../data/linguist";
+interface Props { index?: 0 | 1; short?: boolean; rec?: string; class?: string; }
+const { index = 0, short = false, rec, class: cls } = Astro.props;
+const p = contacts.phones[index];
+---
+<span class:list={["phone", cls]}><span class="phone__label">{p.label}</span> <a class="phone__num" href={p.href} data-rec={rec}>{short ? p.short : p.text}</a></span>
